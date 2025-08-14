@@ -1,0 +1,63 @@
+/***************************************/
+/******* 3 columns *********************/
+/***************************************/
+
+#row {
+    margin: 0;
+}
+#row:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.column {
+    float: left;
+    padding: 0;
+    margin: 0;
+}
+
+#left {
+    border: none;
+    width: 20%;
+    min-width: 140px;
+}
+
+#middle {
+    border: none;
+    width: 60%;
+    min-width: 200px;
+}
+
+#right {
+    border: none;
+    width: 20%;
+    min-width: 130px;
+}
+
+/***************************************/
+/******* menu **************************/
+/***************************************/
+ul#menu {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #333333;
+}
+
+ul#menu li {
+    float: left;
+}
+
+ul#menu li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 16px;
+    text-decoration: none;
+}
+
+ul#menu li a:hover {
+    background-color: black;
+}
