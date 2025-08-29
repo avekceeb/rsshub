@@ -11,8 +11,9 @@
             <link>https://www.blah.org/news/</link>
         </image>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Sun, 12 Dec 2021 12:08:34 GMT</lastBuildDate>
-        <copyright><![CDATA[Copyright: (C) Blah, see http://news.blah.org/2/hi/help/rss/4498287.stm for terms and conditions of reuse.]]></copyright>
+        <pubDate>Sun, 12 Dec 2021 09:12:46 GMT</pubDate>
+        <lastBuildDate>Sun, 12 Dec 2021 09:12:46 GMT</lastBuildDate>
+        <copyright><![CDATA[Copyright: (C) Blah.]]></copyright>
         <language><![CDATA[en-gb]]></language>
         <ttl>15</ttl>
         <item>
@@ -28,7 +29,7 @@
             <link>https://www.blah.org/news/bbb?vvv=vvv&amp;ddd=dfg</link>
             <guid isPermaLink="false">https://www.blah.org/news/59623946</guid>
             <!-- wrong date format -->
-            <pubDate>11 Dec 2021 22:55:15 GMT</pubDate>
+            <pubDate>Sat, 11 Dec 2021 22:55:15 GMT</pubDate>
         </item>
     </channel>
 </rss>

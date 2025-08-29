@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <atom:link href="https://www.lejournal.fr/rss/figaro_actualites.xml" rel="self" type="application/rss+xml"/>
+        <category>HP www</category>
+        <title>Le Journal - Actualité en direct et informations en continu</title>
+        <description>A la Une : Retrouvez toute l&#039;actualité en France, à l&#039;international, l&#039;actualité
+            économique et politique avec Le Journal
+        </description>
+        <link>http://www.lejournal.fr</link>
+        <language>fr</language>
+        <copyright>Droits de reproduction et de diffusion réservés lejournal.fr</copyright>
+        <lastBuildDate>Sun, 12 Dec 2021 13:14:28 +0100</lastBuildDate>
+        <docs>https://www.lejournal.fr/rss</docs>
+        <image>
+            <title>Le Journal - Actualité en direct et informations en continu</title>
+            <url>https://static.lejournal.fr/common/logos/logo-150x150.png</url>
+            <link>http://www.lejournal.fr</link>
+            <description>A la Une : Retrouvez toute l&#039;actualité en France, à l&#039;international, l&#039;actualité
+                économique et politique avec Le Journal
+            </description>
+        </image>
+
+        <item>
+            <guid>
+                https://www.lejournal.fr/politique/referendum-d-independance-en-nouvelle-caledonie-le-non-l-emporte-largement-20211212
+            </guid>
+            <title>Référendum d&#039;indépendance en Nouvelle-Calédonie : le «non» l&#039;emporte largement</title>
+            <link>
+                https://www.lejournal.fr/politique/referendum-d-independance-en-nouvelle-caledonie-le-non-l-emporte-largement-20211212
+            </link>
+            <description>En Nouvelle-Calédonie, le troisième référendum qui se déroulait ce 12 décembre s&#039;est soldé
+                par le même résultat que les deux précédents.
+            </description>
+            <category>Politique</category>
+            <pubDate>Sun, 12 Dec 2021 12:52:24 +0100</pubDate>
+
+        </item>
+        <item>
+            <guid>
+                https://www.lejournal.fr/faits-divers/elle-etait-populaire-et-appreciee-je-n-arrive-pas-a-y-croire-la-stupeur-des-amis-de-camille-18-ans-mise-en-examen-pour-meurtre-20211212
+            </guid>
+            <title>«Elle était populaire et appréciée, je n&#039;arrive pas à y croire» : la stupeur des amis de
+                Camille, 18 ans, mise en examen pour meurtre
+            </title>
+            <link>
+                https://www.lejournal.fr/faits-divers/elle-etait-populaire-et-appreciee-je-n-arrive-pas-a-y-croire-la-stupeur-des-amis-de-camille-18-ans-mise-en-examen-pour-meurtre-20211212
+            </link>
+            <description>RÉCIT - Fin novembre, un jeune homme de 23 ans est venu passer la soirée chez elle, en
+                Haute-Saône, mais n&#039;en est jamais reparti. Son cadavre, emballé dans des sacs plastique, a été
+                retrouvé dans un placard par les enquêteurs.
+            </description>
+            <category>Faits divers</category>
+            <pubDate>Sun, 12 Dec 2021 10:50:14 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/cms/960x482_crop/2021/12/12/92de2d73a14f4249a63bf7da39ec74eb05e91d4ed1e33bfaa85c13d45ffc4b1f.jpg"
+                    width="960" height="482">
+                <media:description type="plain">Camille, 18 ans, a été mise en examen pour le meurtre d&#039;un jeune
+                    homme de 23 ans.
+                </media:description>
+                <media:credit>Capture d&#039;écran Facebook.</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>
+                https://www.lejournal.fr/politique/covid-19-nous-ne-nous-dirigeons-pas-vers-un-confinement-estime-olivier-veran-20211212
+            </guid>
+            <title>Covid-19 : «Nous ne nous dirigeons pas vers un confinement», estime Olivier Véran</title>
+            <link>
+                https://www.lejournal.fr/politique/covid-19-nous-ne-nous-dirigeons-pas-vers-un-confinement-estime-olivier-veran-20211212
+            </link>
+            <description>Dans une interview au Parisien, le ministre de la Santé décrit la situation sanitaire dans le
+                pays. S&#039;il constate «un début de ralentissement», Olivier Véran recommande malgré tout de
+                «restreindre ses contacts» avant Noël.
+            </description>
+            <category>Politique</category>
+            <pubDate>Sun, 12 Dec 2021 09:40:26 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/cms/3000x2001_crop/2021/12/12/126c41351195e25e80e88e6dba6383c55a078cc617968e07ad6df23ae374a896.jpg"
+                    width="3000" height="2001">
+                <media:description type="plain">Olivier Véran, ministre de la Santé.</media:description>
+                <media:credit>SARAH MEYSSONNIER / REUTERS</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>
+                https://www.lejournal.fr/actualite-france/covid-19-aurons-nous-peut-etre-besoin-d-une-quatrieme-dose-de-vaccin-20211210
+            </guid>
+            <title>Covid-19 : aurons-nous «peut-être» besoin d&#039;une quatrième dose de vaccin ?</title>
+            <link>
+                https://www.lejournal.fr/actualite-france/covid-19-aurons-nous-peut-etre-besoin-d-une-quatrieme-dose-de-vaccin-20211210
+            </link>
+            <description>LA VÉRIFICATION - L&#039;apparition de nouveaux variants, comme l&#039;Omicron, devra-t-elle
+                donner lieu à une nouvelle dose de rappel, une «quatrième dose» ? Jean-François Delfraissy a évoqué
+                cette hypothèse.
+            </description>
+            <category>Société</category>
+            <pubDate>Fri, 10 Dec 2021 19:56:49 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/cms/767x431_crop/2021/12/10/c1daa7c05b13dddc127e03cf4fc23957d7da481de2b3aa9eed4bce773f8b19d0.jpg"
+                    width="767" height="431">
+                <media:description type="plain">«Pour l&#039;instant, c&#039;est un rappel mais peut-être qu&#039;il en
+                    faudra un quatrième, je ne sais pas», a déclaré le président du Conseil scientifique Jean-François
+                    Delfraissy.
+                </media:description>
+                <media:credit>AFP / JOEL SAGET</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>
+                https://www.lejournal.fr/politique/covid-19-la-vaccination-des-enfants-des-5-ans-est-une-necessite-affirme-castex-20211212
+            </guid>
+            <title>Covid-19 : la vaccination des enfants dès 5 ans «est une nécessité», affirme Castex</title>
+            <link>
+                https://www.lejournal.fr/politique/covid-19-la-vaccination-des-enfants-des-5-ans-est-une-necessite-affirme-castex-20211212
+            </link>
+            <description>L&#039;ouverture de la vaccination à toutes les classes d&#039;âge serait prévue pour début
+                janvier 2022.
+            </description>
+            <category>Politique</category>
+            <pubDate>Sun, 12 Dec 2021 10:39:11 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/cms/3000x2002_crop/2021/12/12/55e6298f468fd8aee8ca08855e8fcf9822128a8c4ddd11317fcc5614f2fb171c.jpg"
+                    width="3000" height="2002">
+                <media:description type="plain">Après avoir été testé positif au Covid-19 il y a quelques semaines, Jean
+                    Castex avait déclaré que c&#039;était sa fille de 11 ans qui lui avait transmis.
+                </media:description>
+                <media:credit>BERTRAND GUAY / AFP</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>
+                https://www.lejournal.fr/faits-divers/paris-des-tensions-sur-les-champs-elysees-apres-le-match-de-football-maroc-algerie-20211212
+            </guid>
+            <title>Paris : des tensions sur les Champs-Élysées après le match de football Maroc-Algérie</title>
+            <link>
+                https://www.lejournal.fr/faits-divers/paris-des-tensions-sur-les-champs-elysees-apres-le-match-de-football-maroc-algerie-20211212
+            </link>
+            <description>Environ 200 supporters de l&#039;Algérie et du Maroc ont bloqué des axes de circulation et des
+                échauffourées avec les forces de l&#039;ordre ont éclaté.
+            </description>
+            <category>Faits divers</category>
+            <pubDate>Sun, 12 Dec 2021 12:57:07 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/cms/3000x1944_crop/2021/12/12/a0765ecb3707ab93daa8a52f1ea5f4a1517e9bd9ef9fc887b52b9528ce3ddaee.jpg"
+                    width="3000" height="1944">
+                <media:description type="plain">Les Champs-Élysées à Paris, le 30 octobre 2020 (photo d&#039;illustration).</media:description>
+                <media:credit>Jean-Christophe Marmara / Le Journal</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>
+                https://www.lejournal.fr/actualite-france/haut-rhin-le-carre-musulman-du-cimetiere-de-mulhouse-vandalise-20211212
+            </guid>
+            <title>Haut-Rhin : le carré musulman du cimetière de Mulhouse vandalisé</title>
+            <link>
+                https://www.lejournal.fr/actualite-france/haut-rhin-le-carre-musulman-du-cimetiere-de-mulhouse-vandalise-20211212
+            </link>
+            <description>Les tombes n&#039;ont pas été profanées, d&#039;après la mairie, mais les décorations et les
+                fleurs ont été dispersées au sol.
+            </description>
+            <category>Société</category>
+            <pubDate>Sun, 12 Dec 2021 12:45:31 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/cms/704x396_crop/2021/12/12/a47569c3945c2d77c7ae16bb252dcff2f06fbad6ce8892339025460ee671cd1e.jpg"
+                    width="704" height="396">
+                <media:description type="plain">Au moins une personne a déposé plainte.</media:description>
+                <media:credit>(Photo archive) PHILIPPE HUGUEN/AFP</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>
+                https://www.lejournal.fr/politique/presidentielle-ciotti-appelle-les-electeurs-de-zemmour-a-voter-pecresse-20211212
+            </guid>
+            <title>Présidentielle : Ciotti appelle les électeurs de Zemmour à voter Pécresse</title>
+            <link>
+                https://www.lejournal.fr/politique/presidentielle-ciotti-appelle-les-electeurs-de-zemmour-a-voter-pecresse-20211212
+            </link>
+            <description>Le député LR des Alpes-Maritimes affirme qu&#039;Eric Zemmour n&#039;a pas le «profil» pour
+                être «au cœur d&#039;un rassemblement de tous ceux qui ne veulent plus d&#039;Emmanuel Macron».
+            </description>
+            <category>Politique</category>
+            <pubDate>Sun, 12 Dec 2021 12:15:21 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/cms/2509x1704_crop/2021/12/12/692e7991852ad4fd84ad8fd037464ea50aa41be2200a967f4ae70aa4de86196c.jpg"
+                    width="2509" height="1704">
+                <media:description type="plain">Éric Ciotti, Valérie Pécresse et Christian Jacob lors d&#039;un meeting
+                    LR le samedi 11 décembre.
+                </media:description>
+                <media:credit>BERTRAND GUAY / AFP</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>
+                https://www.lejournal.fr/actualite-france/couple-a-l-approche-de-la-quarantaine-pourquoi-rien-ne-va-plus-20211210
+            </guid>
+            <title>Couple: à l&#039;approche de la quarantaine, pourquoi rien ne va plus?</title>
+            <link>
+                https://www.lejournal.fr/actualite-france/couple-a-l-approche-de-la-quarantaine-pourquoi-rien-ne-va-plus-20211210
+            </link>
+            <description>TÉMOIGNAGES - «40 ans, c&#039;est la vieillesse de la jeunesse», écrivait Victor Hugo. À la fin
+                de la trentaine, nombreux sont celles et ceux qui traversent une crise de couple, plus ou moins
+                violente.
+            </description>
+            <category>Société</category>
+            <pubDate>Fri, 10 Dec 2021 21:46:29 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/cms/2048x1463_crop/2021/12/10/068e126a63c4177319fa0070cc6f6f9bb0f2d713503b52131a4551c4efa54a0b.jpg"
+                    width="2048" height="1463">
+                <media:description type="plain">Le mariage commence à être loin, et les années sans enfants, un peu
+                    oubliées.
+                </media:description>
+                <media:credit>Getty Images.</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>
+                https://tvmag.lejournal.fr/programme-tv/diane-leyre-elue-miss-france-2022-je-ne-me-suis-jamais-sentie-aussi-feministe-que-ce-soir-en-prenant-le-pouvoir-de-ma-vie_2caa13f4-5af6-11ec-8ca2-dda79a38cce0/
+            </guid>
+            <title>Diane Leyre élue Miss France 2022: «Je ne me suis jamais sentie aussi féministe que ce soir»</title>
+            <link>
+                https://tvmag.lejournal.fr/programme-tv/diane-leyre-elue-miss-france-2022-je-ne-me-suis-jamais-sentie-aussi-feministe-que-ce-soir-en-prenant-le-pouvoir-de-ma-vie_2caa13f4-5af6-11ec-8ca2-dda79a38cce0/
+            </link>
+            <description>INTERVIEW - La jeune femme de 24 ans qui portait l’écharpe de l’Ile-de-France samedi soir livre
+                ses premières impressions après son sacre sur la scène du Zénith de Caen.
+            </description>
+            <category>Miss France</category>
+            <pubDate>Sun, 12 Dec 2021 10:23:45 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/eidos/805x453_crop/2021/12/12/XVM426fba2c-5af6-11ec-8ca2-dda79a38cce0.jpg"
+                    width="805" height="453">
+                <media:description type="plain">Diane Leyre, Miss France 2022, et Amandine Petit</media:description>
+                <media:credit>Capture écran TF1</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>
+                https://tvmag.lejournal.fr/programme-tv/miss-france-2022-5-choses-a-savoir-sur-diane-leyre-miss-ile-de-france_cefa94cc-53ac-11ec-be2f-b589e98a5b24/
+            </guid>
+            <title>Miss France 2022: 5 choses à savoir sur Diane Leyre, Miss Île-de-France</title>
+            <link>
+                https://tvmag.lejournal.fr/programme-tv/miss-france-2022-5-choses-a-savoir-sur-diane-leyre-miss-ile-de-france_cefa94cc-53ac-11ec-be2f-b589e98a5b24/
+            </link>
+            <description>PORTRAIT - La jeune femme de 24 ans, qui travaille dans la promotion immobilière, parle trois
+                langues et adore les challenges, est parvenue à succéder à Patricia Spehar, dernière Miss de sa région à
+                avoir décroché la couronne en 1996.
+            </description>
+            <category>Miss France</category>
+            <pubDate>Sun, 12 Dec 2021 10:16:32 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/eidos/805x453_crop/2021/12/03/XVM01a94efe-53ad-11ec-be2f-b589e98a5b24.jpg"
+                    width="805" height="453">
+                <media:description type="plain">Diane Leyre, Miss Île-de-France pour Miss France 2022
+                </media:description>
+                <media:credit>Bertrand NOEL / SIPA / TF1 (maquillage : Sothys - coiffure : Saint-Algue - robe : Etienne
+                    Jeanson - bijoux : Mauboussin - chaussures : Roberto Durville)
+                </media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>
+                https://tvmag.lejournal.fr/programme-tv/le-sacre-de-diane-leyre-deux-derapages-en-plein-defile-ce-qu-il-faut-retenir-de-l-election-miss-france-2022_8c614832-5ac2-11ec-8986-b8ee2f4285c7/
+            </guid>
+            <title>Le sacre de Diane Leyre, deux dérapages en plein défilé... Ce qu’il faut retenir de l’élection Miss
+                France 2022
+            </title>
+            <link>
+                https://tvmag.lejournal.fr/programme-tv/le-sacre-de-diane-leyre-deux-derapages-en-plein-defile-ce-qu-il-faut-retenir-de-l-election-miss-france-2022_8c614832-5ac2-11ec-8986-b8ee2f4285c7/
+            </link>
+            <description>EN IMAGES - Ce samedi, le concours de beauté se tenait au Zénith de Caen avec une
+                retransmission en direct sur TF1. Diane Leyre, Miss Île-de-France a été couronnée.
+            </description>
+            <category>Miss France</category>
+            <pubDate>Sun, 12 Dec 2021 01:21:10 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/eidos/805x453_crop/2021/12/12/XVMd0b12772-5adc-11ec-8986-b8ee2f4285c7.jpg"
+                    width="805" height="453">
+                <media:description type="plain">L’élection de Miss France 2022 au Zénith de Caen.</media:description>
+                <media:credit>SAMEER AL-DOUMY/AFP</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>
+                https://tvmag.lejournal.fr/programme-tv/quelle-audience-pour-l-election-de-miss-france-2022_be7966e6-5b1d-11ec-8986-b8ee2f4285c7/
+            </guid>
+            <title>Quelle audience pour l’élection de Miss France 2022?</title>
+            <link>
+                https://tvmag.lejournal.fr/programme-tv/quelle-audience-pour-l-election-de-miss-france-2022_be7966e6-5b1d-11ec-8986-b8ee2f4285c7/
+            </link>
+            <description>Les audiences du samedi 11 décembre pour les programmes diffusés en première partie de
+                soirée.
+            </description>
+            <category>Audiences TV</category>
+            <pubDate>Sun, 12 Dec 2021 10:21:20 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/eidos/805x453_crop/2021/12/12/XVMdfe5b8fa-5b24-11ec-8986-b8ee2f4285c7.jpg"
+                    width="805" height="453">
+                <media:description type="plain">L’élection de Miss France, au Zénith de Caen.</media:description>
+                <media:credit>Laurent Vu/Laurent Vu/SIPA</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>https://www.lejournal.fr/voyages/montagne/classement-2022-des-stations-de-ski-francaises-20211210
+            </guid>
+            <title>Notre classement 2022 des stations de ski françaises</title>
+            <link>https://www.lejournal.fr/voyages/montagne/classement-2022-des-stations-de-ski-francaises-20211210
+            </link>
+            <description>EXCLUSIF - Découvrez le classement des stations de ski françaises du Figaro. Prix des forfaits,
+                envergure et niveau du domaine skiable, enneigement... Définissez les critères qui vous importent le
+                plus et nous vous dirons quelles stations vous conviennent le mieux.
+            </description>
+            <category>Montagne</category>
+            <pubDate>Fri, 10 Dec 2021 18:43:51 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/cms/1920x1248_crop/2021/12/10/09656fe6ed9deffdb0a264edff02e464c81144ac9654654921344d7f3753df1f.jpg"
+                    width="1920" height="1248">
+                <media:description type="plain">Alors que des chutes de neige exceptionnelles sont attendues sur les
+                    massifs français ce week-end, Fig Data dévoile le classement 2022 des stations de ski du Figaro.
+                </media:description>
+                <media:credit>Adobe Stock - Fig Data</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>
+                https://www.lejournal.fr/international/le-g7-met-en-garde-la-russie-contre-des-consequences-massives-en-cas-d-invasion-de-l-ukraine-20211212
+            </guid>
+            <title>Le G7 met en garde la Russie contre des «conséquences massives» en cas d&#039;invasion de l&#039;Ukraine</title>
+            <link>
+                https://www.lejournal.fr/international/le-g7-met-en-garde-la-russie-contre-des-consequences-massives-en-cas-d-invasion-de-l-ukraine-20211212
+            </link>
+            <description>Les sept ministres des Affaires étrangères sont revenus sur la crise ukrainienne et sur la
+                lutte contre «les régimes autoritaires».
+            </description>
+            <category>International</category>
+            <pubDate>Sun, 12 Dec 2021 12:05:06 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/cms/3000x2000_crop/2021/12/12/0889442c04674631800420b83260943ccd4ca2df39c6cda00a69ddb596c5851e.jpg"
+                    width="3000" height="2000">
+                <media:description type="plain">Liz Truss, la ministre des Affaires étrangères britannique avait, la
+                    veille, invité à l&#039;unité face au comportement de la Russie.
+                </media:description>
+                <media:credit>JON SUPER / AFP</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>https://www.lejournal.fr/vox/politique/luc-ferry-quand-la-gauche-morale-donne-des-lecons-20211208
+            </guid>
+            <title>Luc Ferry: «Quand la gauche morale donne des leçons»</title>
+            <link>https://www.lejournal.fr/vox/politique/luc-ferry-quand-la-gauche-morale-donne-des-lecons-20211208
+            </link>
+            <description>CHRONIQUE - Des journalistes du Monde appartiennent, eux et leur journal, à une gauche qui a
+                abandonné toutes ses idées, à commencer par l’universalisme et la laïcité.
+            </description>
+            <category>Vox Politique</category>
+            <pubDate>Fri, 10 Dec 2021 17:32:04 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/eidos/630x354_crop/2021/12/08/XVMfb1255c4-5837-11ec-b124-d34bce489ab2.jpg"
+                    width="630" height="354">
+                <media:description type="plain">«Ils appartiennent à une gauche qui a renoncé à tout ce que pouvaient
+                    symboliser Chevènement et Rocard, disons l’idée républicaine et un certain goût de la liberté»,
+                    écrit Luc Ferry.
+                </media:description>
+                <media:credit>Jean-Christophe MARMARA/Le Journal</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>
+                https://www.lejournal.fr/flash-actu/paris-grave-accident-de-la-route-impliquant-un-taxi-au-moins-7-blesses-graves-20211211
+            </guid>
+            <title>Paris : grave accident de la route impliquant un taxi, au moins 7 blessés graves</title>
+            <link>
+                https://www.lejournal.fr/flash-actu/paris-grave-accident-de-la-route-impliquant-un-taxi-au-moins-7-blesses-graves-20211211
+            </link>
+            <description>Vraisemblablement victime de problèmes techniques, un chauffeur de taxi a perdu le contrôle de
+                son véhicule à l&#039;angle de la rue de Tolbiac et des avenues d&#039;Ivry et de Choisy, dans le 13e
+                arrondissement.
+            </description>
+            <category>Faits divers</category>
+            <pubDate>Sun, 12 Dec 2021 12:08:47 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/cms/768x768_crop/2021/12/11/6f7bd4dcfd15660b8034d4a3e16bcf767026e2328d0e85910be5b7c74d24710b.jpg"
+                    width="768" height="768">
+                <media:description type="plain">Le conducteur d&#039;un taxi a perdu le contrôle de son véhicule, dans
+                    le 13e arrondissement de Paris, samedi 11 décembre.
+                </media:description>
+                <media:credit>Photo fournie par une source policière.</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>
+                https://www.lejournal.fr/politique/presidentielle-l-organigramme-de-campagne-de-valerie-pecresse-se-met-en-place-20211211
+            </guid>
+            <title>Présidentielle : l&#039;organigramme de campagne de Valérie Pécresse se met en place</title>
+            <link>
+                https://www.lejournal.fr/politique/presidentielle-l-organigramme-de-campagne-de-valerie-pecresse-se-met-en-place-20211211
+            </link>
+            <description>INFO Le Journal - La candidate des Républicains s&#039;entoure d&#039;anciens soutiens d&#039;Éric
+                Ciotti, Xavier Bertrand, Michel Barnier et Philippe Juvin pour la présidentielle.
+            </description>
+            <category>Politique</category>
+            <pubDate>Sat, 11 Dec 2021 13:40:08 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/cms/3000x2000_crop/2021/12/11/265e79dc1161910d49d4344bb2917d03f80151bf6c5fc25bfccd558074d5b870.jpg"
+                    width="3000" height="2000">
+                <media:description type="plain">Valérie Pécresse en déplacement dans les Hauts-de-France, le 10
+                    décembre.
+                </media:description>
+                <media:credit>FRANCOIS LO PRESTI / AFP</media:credit>
+            </media:content>
+        </item>
+        <item>
+            <guid>https://www.lejournal.fr/elections/presidentielles/valerie-pecresse-peut-elle-battre-macron-20211210
+            </guid>
+            <title>Valérie Pécresse peut-elle battre Emmanuel Macron?</title>
+            <link>https://www.lejournal.fr/elections/presidentielles/valerie-pecresse-peut-elle-battre-macron-20211210
+            </link>
+            <description>DÉCRYPTAGE - Désignée candidate des Républicains à l’élection présidentielle, la présidente de
+                la région Île-de-France compte faire revenir à elle les électeurs de droite partis vers Macron, Le Pen,
+                voire Zemmour, pour à nouveau créer la surprise et l’emporter en avril 2022.
+            </description>
+            <category>Présidentielle</category>
+            <pubDate>Fri, 10 Dec 2021 13:59:38 +0100</pubDate>
+
+            <media:content
+                    url="https://i.f1g.fr/media/eidos/630x354_crop/2021/12/10/XVM20ae4402-5688-11ec-9fd9-155f4124dee1.jpg"
+                    width="630" height="354">
+                <media:description type="plain">À l’annonce, samedi dernier, au siège des LR, des résultats du congrès.
+                    Valérie Pécresse obtient 61 % des voix contre 39 % pour Éric Ciotti.
+                </media:description>
+                <media:credit>Olivier Coret pour Le Journal Magazine</media:credit>
+            </media:content>
+        </item>
+    </channel>
+</rss>

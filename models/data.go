@@ -4,6 +4,7 @@ import (
 	"database/sql/driver"
 	"encoding/xml"
 	"fmt"
+	"os"
 	"time"
 
 	"gorm.io/gorm"
@@ -11,6 +12,14 @@ import (
 
 // type definition (not alias!)
 type RfcTime time.Time
+
+func (t *RfcTime) IsZero() bool {
+	return time.Time(*t).IsZero()
+}
+
+func (t *RfcTime) Format(f string) string {
+	return time.Time(*t).Format(f)
+}
 
 func (ct RfcTime) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	return e.EncodeElement(time.Time(ct).Format(time.RFC1123), start)
@@ -22,7 +31,12 @@ func (ct *RfcTime) UnmarshalXML(d *xml.Decoder, start xml.StartElement) error {
 		*ct = RfcTime{}
 		return nil // silencing
 	}
+	// try Mon, 19 Jun 2023 10:13:58 WAT
 	t, err := time.Parse(time.RFC1123, s)
+	// try Mon, 19 Jun 2023 10:13:58 +0100
+	if err != nil {
+		t, err = time.Parse(time.RFC1123Z, s)
+	}
 	if err != nil {
 		*ct = RfcTime{}
 		return nil // silencing
@@ -81,11 +95,12 @@ type Product struct {
 type RssChannel struct {
 	XMLName     xml.Name  `xml:"rss"           gorm:"-"`
 	ChId        uint      `xml:"id,omitempty"  gorm:"primaryKey;autoIncrement:true"`
-	Title       string    `xml:"title"`
-	Description string    `xml:"description"`
-	Link        string    `xml:"link"`
-	Build       string    `xml:"lastBuildDate"`
-	Lang        string    `xml:"language"`
+	Title       string    `xml:"channel>title"`
+	Description string    `xml:"channel>description"`
+	Link        string    `xml:"channel>link"`
+	Build       RfcTime   `xml:"channel>lastBuildDate"`
+	PubDate     RfcTime   `xml:"channel>pubDate"`
+	Lang        string    `xml:"channel>language"`
 	Items       []RssItem `xml:"channel>item"  gorm:"foreignKey:ItId"`
 }
 
@@ -97,4 +112,26 @@ type RssItem struct {
 	Descr   string   `xml:"description"`
 	// Guid string `xml:guid`
 	PubDate RfcTime `xml:"pubDate"`
+}
+
+func channelFromFile(rss *RssChannel, file string) error {
+	content, err := os.ReadFile(file)
+	if nil != err {
+		return err
+	}
+	err = xml.Unmarshal(content, rss)
+	if err != nil {
+		return err
+	}
+	for i, item := range rss.Items {
+		if item.PubDate.IsZero() {
+			if !rss.Build.IsZero() {
+				rss.Items[i].PubDate = rss.Build
+			} else {
+				// TODO: if both are zero ???
+				rss.Items[i].PubDate = rss.PubDate
+			}
+		}
+	}
+	return nil
 }
