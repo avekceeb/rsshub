@@ -15,5 +15,6 @@ func ConnectDatabase() {
 	if err != nil {
 		log.Fatalf("Failed to connect to database: %v", err)
 	}
+	DB = DB.Debug() // TODO: via switcher
 	log.Println("Database connected successfully!")
 }
