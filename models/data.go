@@ -6,6 +6,7 @@ import (
 	"encoding/xml"
 	"fmt"
 	"os"
+	"strings"
 	"time"
 )
 
@@ -20,12 +21,10 @@ func (t *RfcTime) Format(f string) string {
 }
 
 func (t RfcTime) MarshalJSON() ([]byte, error) {
-	fmt.Println("Marshal")
 	return json.Marshal(t.Format(time.RFC1123))
 }
 
 func (t *RfcTime) UnmarshalJSON(bytes []byte) error {
-	fmt.Println("Unmarshal")
 	var ts string
 	err := json.Unmarshal(bytes, &ts)
 	if err != nil {
@@ -72,7 +71,6 @@ func (ct *RfcTime) UnmarshalXML(d *xml.Decoder, start xml.StartElement) error {
 }
 
 func (t *RfcTime) Scan(value interface{}) error {
-	fmt.Println("Scan")
 	switch v := value.(type) {
 	case []byte:
 		d, err := time.Parse(time.RFC1123, string(v))
@@ -97,32 +95,31 @@ func (t *RfcTime) Scan(value interface{}) error {
 }
 
 func (t RfcTime) Value() (driver.Value, error) {
-	fmt.Println("Value")
 	return driver.Value(time.Time(t)), nil
 }
 
 type RssChannel struct {
-	XMLName     xml.Name  `xml:"rss"                   json:"-" gorm:"-"`
-	ChId        uint      `xml:"-"                              gorm:"primaryKey;autoIncrement:true"`
-	Url         string    `xml:"-"`
-	Title       string    `xml:"channel>title"`
-	Description string    `xml:"channel>description"`
-	Link        string    `xml:"-"                     json:"-"`
-	Links       []string  `xml:"channel>link"          json:"-" gorm:"-"` // <link> <atom:link> <atom10:link>
-	Build       RfcTime   `xml:"channel>lastBuildDate" json:"build"`
-	PubDate     RfcTime   `xml:"channel>pubDate"       json:"pub"`
-	Lang        string    `xml:"channel>language"`
-	Items       []RssItem `xml:"channel>item"                   gorm:"foreignKey:ChannelId"`
+	XMLName xml.Name  `xml:"rss"                   json:"-"      gorm:"-"`
+	Id      uint      `xml:"-"                     json:"id"     gorm:"primaryKey;autoIncrement:true"`
+	Url     string    `xml:"-"                     json:"url"`
+	Title   string    `xml:"channel>title"         json:"title"`
+	Descr   string    `xml:"channel>description"   json:"desr"`
+	Link    string    `xml:"-"                     json:"link"`
+	Links   []string  `xml:"channel>link"          json:"-"      gorm:"-"` // <link> <atom:link> <atom10:link>
+	Build   RfcTime   `xml:"channel>lastBuildDate" json:"build"`
+	PubDate RfcTime   `xml:"channel>pubDate"       json:"pub"`
+	Lang    string    `xml:"channel>language"      json:"lang"`
+	Items   []RssItem `xml:"channel>item"          json:"-"      gorm:"foreignKey:ChId"`
 }
 
 type RssItem struct {
-	XMLName   xml.Name `xml:"item"          gorm:"-"`
-	ItId      uint     `xml:"-"             gorm:"primaryKey;autoIncrement:true"`
-	Title     string   `xml:"title"`
-	Link      string   `xml:"link"`
-	Descr     string   `xml:"description"`
-	PubDate   RfcTime  `xml:"pubDate"`
-	ChannelId uint     `xml:"-"`
+	XMLName xml.Name `xml:"item"          json:"-"      gorm:"-"`
+	Id      uint     `xml:"-"             json:"id"     gorm:"primaryKey;autoIncrement:true"`
+	Title   string   `xml:"title"         json:"title"`
+	Link    string   `xml:"link"          json:"link"`
+	Descr   string   `xml:"description"   json:"descr"`
+	PubDate RfcTime  `xml:"pubDate"       json:"pub"`
+	ChId    uint     `xml:"-"             json:"chid"`
 }
 
 func (rss *RssChannel) loadFromXml(content []byte) error {
@@ -130,14 +127,18 @@ func (rss *RssChannel) loadFromXml(content []byte) error {
 }
 
 func (rss *RssChannel) Validate() error {
-	// TODO: strip spaces
 	for _, link := range rss.Links {
 		if link != "" {
-			rss.Link = link
+			rss.Link = strings.TrimSpace(link) // TODO: trim while unmarshalling
 			break
 		}
 	}
+	rss.Title = strings.TrimSpace(rss.Title)
+	rss.Descr = strings.TrimSpace(rss.Descr)
 	for i, item := range rss.Items {
+		rss.Items[i].Title = strings.TrimSpace(item.Title)
+		rss.Items[i].Link = strings.TrimSpace(item.Link)
+		rss.Items[i].Descr = strings.TrimSpace(item.Descr)
 		if item.PubDate.IsZero() {
 			if !rss.Build.IsZero() {
 				rss.Items[i].PubDate = rss.Build

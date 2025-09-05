@@ -18,13 +18,48 @@
     </ul>
     <div class="row">
     <div id="left" class="column">
-        <div id="calendar"></div>
+        <div id="channels">
+            <ul>
+                {{range .chs}}
+                <li>
+                    <span>{{ .Title }}</span>
+                    <a href="/rss/{{ .Id }}">load</a>
+                </li>
+                {{end}}
+            </ul>
+    
+        </div>
     </div>
 
     <div id="middle" class="column">
         <div id="rss">
-        <h1>{{ .message }}</h1>
-        </div>
+            <h1>TO DO: name of current channel</h1>
+            <ul>
+                {{ range .items }}
+                <li>
+                    <h5>{{ .Title }}</h5>
+                    <p>
+                    {{ .Descr }}
+                    {{ if .Link }}
+                    <a class="rss-link" href="{{ .Link }}">&gt;&gt;&gt;</a>
+                    {{ end }}
+                </p>
+                    <ul class="rss-meta">
+                        <li>
+                            <a class="rss-date" href="#">date todo</a>
+                        </li>
+                        <li>
+                            <a class="rss-tag" href="#">tag-todo</a>
+                        </li>
+                        <li>
+                            <a class="rss-starred" href="#"></a>
+                        </li>
+                    </ul>
+                </li>
+                {{ end }}
+            </ul>
+            </div>
+    
     </div>
 
     <div id="right" class="column">

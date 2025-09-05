@@ -10,6 +10,8 @@
 
 ## Misc
 
+- [On Gin](https://www.squash.io/optimizing-gin-in-golang-project-structuring-error-handling-and-testing/)
+
 ##### Upload manually:
 
 ```sh

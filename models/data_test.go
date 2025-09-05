@@ -36,26 +36,6 @@ import (
 // 	}
 // }
 
-// type Person struct {
-// 	XMLName xml.Name `xml:"person"`
-// 	Name    string   `xml:"name"`
-// 	Phone   []string `xml:"phone,omitempty"`
-// }
-
-// func TestTmp(t *testing.T) {
-// 	x := `<person xmlns:atom="http://www.w3.org/2005/Atom">
-// 			<name>Oliver</name>
-// 			<phone>111</phone>
-// 			<atom:phone href="6666" />
-// 		</person>`
-// 	var p Person
-// 	err := xml.Unmarshal([]byte(x), &p)
-// 	t.Logf("P:%s", p)
-// 	if err != nil {
-// 		t.Fatalf("Error reading test data dir: %v", err)
-// 	}
-// }
-
 func TestXmlUnmarshall(t *testing.T) {
 	_, file, _, _ := runtime.Caller(0)
 	testDataDir := filepath.Join(filepath.Dir(file), "..", "build-testdata")
@@ -78,9 +58,7 @@ func TestXmlUnmarshall(t *testing.T) {
 		}
 		var rss RssChannel
 		channelFromFile(&rss, filepath.Join(testDataDir, file))
-		// t.Logf("%s", rss.Build.Format(time.RFC1123))
-		// t.Logf("%s", rss.PubDate.Format(time.RFC1123))
-		t.Logf("Url:<%s>", rss.Url)
+		t.Logf("Link:<%s>", rss.Url)
 		its := rss.Items
 		if len(its) == 0 {
 			t.Errorf("No items found")
