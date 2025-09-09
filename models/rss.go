@@ -1,102 +1,13 @@
 package models
 
 import (
-	"database/sql/driver"
-	"encoding/json"
+	"bytes"
 	"encoding/xml"
-	"fmt"
 	"os"
 	"strings"
-	"time"
+
+	"golang.org/x/net/html/charset"
 )
-
-type RfcTime time.Time // type definition (not alias!)
-
-func (t *RfcTime) IsZero() bool {
-	return time.Time(*t).IsZero()
-}
-
-func (t *RfcTime) Format(f string) string {
-	return time.Time(*t).Format(f)
-}
-
-func (t RfcTime) MarshalJSON() ([]byte, error) {
-	return json.Marshal(t.Format(time.RFC1123))
-}
-
-func (t *RfcTime) UnmarshalJSON(bytes []byte) error {
-	var ts string
-	err := json.Unmarshal(bytes, &ts)
-	if err != nil {
-		return err
-	}
-	var tm time.Time
-	// TODO: common code:
-	// try Mon, 19 Jun 2023 10:13:58 WAT
-	tm, err = time.Parse(time.RFC1123, ts)
-	// try Mon, 19 Jun 2023 10:13:58 +0100
-	if err != nil {
-		tm, err = time.Parse(time.RFC1123Z, ts)
-	}
-	if err != nil {
-		*t = RfcTime{}
-		return nil // silencing
-	}
-	*t = RfcTime(tm)
-	return nil
-}
-
-func (ct RfcTime) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
-	return e.EncodeElement(time.Time(ct).Format(time.RFC1123), start)
-}
-
-func (ct *RfcTime) UnmarshalXML(d *xml.Decoder, start xml.StartElement) error {
-	var s string
-	if err := d.DecodeElement(&s, &start); err != nil {
-		*ct = RfcTime{}
-		return nil // silencing
-	}
-	// try Mon, 19 Jun 2023 10:13:58 WAT
-	t, err := time.Parse(time.RFC1123, s)
-	// try Mon, 19 Jun 2023 10:13:58 +0100
-	if err != nil {
-		t, err = time.Parse(time.RFC1123Z, s)
-	}
-	if err != nil {
-		*ct = RfcTime{}
-		return nil // silencing
-	}
-	*ct = RfcTime(t)
-	return nil
-}
-
-func (t *RfcTime) Scan(value interface{}) error {
-	switch v := value.(type) {
-	case []byte:
-		d, err := time.Parse(time.RFC1123, string(v))
-		if err != nil {
-			return err
-		}
-		*t = RfcTime(d)
-	case string:
-		d, err := time.Parse(time.RFC1123, v)
-		if err != nil {
-			return err
-		}
-		*t = RfcTime(d)
-	case time.Time:
-		*t = RfcTime(v)
-	case nil:
-		*t = RfcTime{}
-	default:
-		return fmt.Errorf("error sql.Scan() RfcTime from: %#v", v)
-	}
-	return nil
-}
-
-func (t RfcTime) Value() (driver.Value, error) {
-	return driver.Value(time.Time(t)), nil
-}
 
 type RssChannel struct {
 	XMLName xml.Name  `xml:"rss"                   json:"-"      gorm:"-"`
@@ -119,11 +30,19 @@ type RssItem struct {
 	Link    string   `xml:"link"          json:"link"`
 	Descr   string   `xml:"description"   json:"descr"`
 	PubDate RfcTime  `xml:"pubDate"       json:"pub"`
+	Keep    bool     `xml:"-"             json:"-"`
 	ChId    uint     `xml:"-"             json:"chid"`
 }
 
-func (rss *RssChannel) loadFromXml(content []byte) error {
-	return xml.Unmarshal(content, rss)
+func (rss *RssChannel) LoadFromXml(content []byte) error {
+	// this is because of encoding
+	// xml: encoding "ISO-8859-1" declared but Decoder.CharsetReader is nil
+	reader := bytes.NewReader(content)
+	decoder := xml.NewDecoder(reader)
+	decoder.CharsetReader = charset.NewReaderLabel
+	return decoder.Decode(&rss)
+	// for UTF-8 only this one is enough:
+	// return xml.Unmarshal(content, rss)
 }
 
 func (rss *RssChannel) Validate() error {
@@ -156,7 +75,7 @@ func channelFromFile(rss *RssChannel, file string) error {
 	if nil != err {
 		return err
 	}
-	err = rss.loadFromXml(content)
+	err = rss.LoadFromXml(content)
 	if err != nil {
 		return err
 	}

@@ -7,6 +7,9 @@
     * https://github.com/golang/go/issues/11496
     * https://stackoverflow.com/questions/24870309/golang-xml-unmarshalling-issue-local-name-collisions-fail
     * https://github.com/mmcdole/gofeed
+- Datetime from diff TZ comparison
+- Mark items for keeping forever
+- Background job to clean up old items
 
 ## Misc
 
@@ -15,5 +18,7 @@
 ##### Upload manually:
 
 ```sh
-curl -X POST --header "Content-Type:text/xml;charset=UTF-8" --data @test-2.xml http://localhost:8080/channel
+curl -X POST \
+    --header "Content-Type:text/xml;charset=UTF-8" \
+    --data @rss091.xml http://localhost:8080/ch?url=folha-do-1
 ```
