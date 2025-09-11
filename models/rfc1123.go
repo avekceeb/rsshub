@@ -5,19 +5,23 @@ import (
 	"encoding/json"
 	"encoding/xml"
 	"fmt"
+	"net/url"
 	"time"
 )
 
 type RfcTime time.Time // type definition (not alias!)
 
-// func RfcTimeNow() RfcTime {
-// 	return RfcTime(time.Now())
-// }
-
 func (t *RfcTime) IsWithinNDays(n int) bool {
 	now := time.Now()
 	nDaysBefore := now.Add(-24 * time.Duration(n) * time.Hour)
 	return time.Time(*t).After(nDaysBefore)
+}
+
+func (t RfcTime) PlusMinusDays(n int) (RfcTime, RfcTime) {
+	ts := time.Time(t)
+	nDaysBefore := ts.Add(-24 * time.Duration(n) * time.Hour)
+	nDaysAfter := ts.Add(24 * time.Duration(n) * time.Hour)
+	return RfcTime(nDaysBefore), RfcTime(nDaysAfter)
 }
 
 func (t *RfcTime) IsZero() bool {
@@ -30,6 +34,10 @@ func (t *RfcTime) Format(f string) string {
 
 func (t *RfcTime) ToString() string {
 	return t.Format(time.RFC1123)
+}
+
+func (t *RfcTime) ToUrlString() string {
+	return url.QueryEscape(t.Format(time.RFC1123))
 }
 
 func RfcFromString(s string) RfcTime {

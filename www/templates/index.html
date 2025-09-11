@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ .title }}</title>
+    <title>.:rsshub:.</title>
     <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"></meta>
     <link rel="stylesheet" href="/static/light-theme.css" type="text/css">
     <link rel="stylesheet" href="/static/three-column.css" type="text/css">
@@ -22,7 +22,7 @@
             <ul>
                 {{range .chs}}
                 <li>
-                    <span>{{ .Title }}</span>
+                    <span {{ if .Selected }}class="channel-selected"{{ end }}>{{ .Title }}</span>
                     <a href="/rss/{{ .Id }}">load</a>
                 </li>
                 {{end}}
@@ -33,20 +33,18 @@
 
     <div id="middle" class="column">
         <div id="rss">
-            <h1>TO DO: name of current channel</h1>
+            <h1>{{ .title }}{{ if .chid }}<a href="/rss/edit/{{ .chid }}">edit</a>{{ end }}</h1>
             <ul>
                 {{ range .items }}
                 <li>
                     <h5>{{ .Title }}</h5>
                     <p>
-                    {{ .Descr }}
-                    {{ if .Link }}
-                    <a class="rss-link" href="{{ .Link }}">&gt;&gt;&gt;</a>
-                    {{ end }}
-                </p>
+                        {{ .Descr }}
+                        <a class="rss-link" href="{{ .Link }}">&gt;&gt;&gt;</a>
+                    </p>
                     <ul class="rss-meta">
                         <li>
-                            <a class="rss-date" href="#">{{ .PubDate.ToString }}</a>
+                            <a class="rss-date" href="/rss/bydate?date={{ .PubDate.ToUrlString }}">{{ .PubDate.ToString }}</a>
                         </li>
                         <li>
                             <a class="rss-tag" href="#">tag-todo</a>

@@ -10,17 +10,18 @@ import (
 )
 
 type RssChannel struct {
-	XMLName xml.Name  `xml:"rss"                   json:"-"      gorm:"-"`
-	Id      uint      `xml:"-"                     json:"id"     gorm:"primaryKey;autoIncrement:true"`
-	Url     string    `xml:"-"                     json:"url"`
-	Title   string    `xml:"channel>title"         json:"title"`
-	Descr   string    `xml:"channel>description"   json:"desr"`
-	Link    string    `xml:"-"                     json:"link"`
-	Links   []string  `xml:"channel>link"          json:"-"      gorm:"-"` // <link> <atom:link> <atom10:link>
-	Build   RfcTime   `xml:"channel>lastBuildDate" json:"build"`
-	PubDate RfcTime   `xml:"channel>pubDate"       json:"pub"`
-	Lang    string    `xml:"channel>language"      json:"lang"`
-	Items   []RssItem `xml:"channel>item"          json:"-"      gorm:"foreignKey:ChId"`
+	XMLName  xml.Name  `xml:"rss"                   json:"-"      gorm:"-"`
+	Id       uint      `xml:"-"                     json:"id"     gorm:"primaryKey;autoIncrement:true"`
+	Url      string    `xml:"-"                     json:"url"`
+	Title    string    `xml:"channel>title"         json:"title"`
+	Descr    string    `xml:"channel>description"   json:"desr"`
+	Link     string    `xml:"-"                     json:"link"`
+	Links    []string  `xml:"channel>link"          json:"-"      gorm:"-"` // <link> <atom:link> <atom10:link>
+	Build    RfcTime   `xml:"channel>lastBuildDate" json:"build"`
+	PubDate  RfcTime   `xml:"channel>pubDate"       json:"pub"`
+	Lang     string    `xml:"channel>language"      json:"lang"`
+	Items    []RssItem `xml:"channel>item"          json:"-"      gorm:"foreignKey:ChId"`
+	Selected bool      `xml:"-"                     json:"-"      gorm:"-"` // TODO: get rid of it
 }
 
 type RssItem struct {
