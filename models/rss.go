@@ -3,8 +3,10 @@ package models
 import (
 	"bytes"
 	"encoding/xml"
+	"html/template"
 	"os"
 	"strings"
+	"time"
 
 	"golang.org/x/net/html/charset"
 )
@@ -18,7 +20,7 @@ type RssChannel struct {
 	Link     string    `xml:"-"                     json:"link"`
 	Links    []string  `xml:"channel>link"          json:"-"      gorm:"-"` // <link> <atom:link> <atom10:link>
 	Build    RfcTime   `xml:"channel>lastBuildDate" json:"build"`
-	PubDate  RfcTime   `xml:"channel>pubDate"       json:"pub"`
+	PubDate  RfcTime   `xml:"channel>pubDate"       json:"pub"    gorm:"-"`
 	Lang     string    `xml:"channel>language"      json:"lang"`
 	Items    []RssItem `xml:"channel>item"          json:"-"      gorm:"foreignKey:ChId"`
 	Selected bool      `xml:"-"                     json:"-"      gorm:"-"` // TODO: get rid of it
@@ -40,6 +42,7 @@ func (rss *RssChannel) LoadFromXml(content []byte) error {
 	// xml: encoding "ISO-8859-1" declared but Decoder.CharsetReader is nil
 	reader := bytes.NewReader(content)
 	decoder := xml.NewDecoder(reader)
+	decoder.Strict = true
 	decoder.CharsetReader = charset.NewReaderLabel
 	return decoder.Decode(&rss)
 	// for UTF-8 only this one is enough:
@@ -59,16 +62,21 @@ func (rss *RssChannel) Validate() error {
 		rss.Items[i].Title = strings.TrimSpace(item.Title)
 		rss.Items[i].Link = strings.TrimSpace(item.Link)
 		rss.Items[i].Descr = strings.TrimSpace(item.Descr)
-		if item.PubDate.IsZero() {
+		if item.PubDate.IsZero() { // TODO: get fallback date outside loop
 			if !rss.Build.IsZero() {
 				rss.Items[i].PubDate = rss.Build
-			} else {
-				// TODO: if both are zero ???
+			} else if !rss.PubDate.IsZero() {
 				rss.Items[i].PubDate = rss.PubDate
+			} else {
+				rss.Items[i].PubDate = RfcTime(time.Now())
 			}
 		}
 	}
 	return nil
+}
+
+func (it *RssItem) UnescapeDescr() template.HTML {
+	return template.HTML(it.Descr)
 }
 
 func channelFromFile(rss *RssChannel, file string) error {

@@ -22,8 +22,9 @@
             <ul>
                 {{range .chs}}
                 <li>
-                    <span {{ if .Selected }}class="channel-selected"{{ end }}>{{ .Title }}</span>
-                    <a href="/rss/{{ .Id }}">load</a>
+                    <a href="/rss/{{ .Id }}">
+                        <span {{ if .Selected }}class="channel-selected"{{ end }}>{{ .Title }}</span>
+                    </a>
                 </li>
                 {{end}}
             </ul>
@@ -33,13 +34,19 @@
 
     <div id="middle" class="column">
         <div id="rss">
-            <h1>{{ .title }}{{ if .chid }}<a href="/rss/edit/{{ .chid }}">edit</a>{{ end }}</h1>
+            <h1>
+                {{ .title }}
+                {{ if .chid }}
+                <a href="/rss/edit/{{ .chid }}">&nbsp;edit</a>
+                <a href="/rss/down/{{ .chid }}">&nbsp;update</a>
+                {{ end }}
+            </h1>
             <ul>
                 {{ range .items }}
                 <li>
                     <h5>{{ .Title }}</h5>
                     <p>
-                        {{ .Descr }}
+                        {{ .UnescapeDescr }}
                         <a class="rss-link" href="{{ .Link }}">&gt;&gt;&gt;</a>
                     </p>
                     <ul class="rss-meta">

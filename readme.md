@@ -10,6 +10,10 @@
 - Datetime from diff TZ comparison
 - Mark items for keeping forever
 - Background job to clean up old items
+- Set time for channel (from items.. fallback = now)
+- Display (or not) html markup inside item
+  (<img src="https://media.gazetadopovo.com.br/2025/09/12173804/img20250721172926564-960x540.jpg" /><br/>)
+- 'Loading' for long running
 
 ## Misc
 
