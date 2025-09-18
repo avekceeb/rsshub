@@ -26,7 +26,7 @@ func reloadChannels() error {
 }
 
 func copyChannels(selected_idx int) []models.RssChannel {
-	var chs []models.RssChannel = make([]models.RssChannel, len(allChannels))
+	var chs = make([]models.RssChannel, len(allChannels))
 	copy(chs, allChannels)
 	if selected_idx < 0 {
 		return chs
@@ -116,7 +116,6 @@ func main() {
 	})
 	router.GET("/rss/:id", getPage)
 	router.GET("/rss/down/:id", downChannel)
-	router.POST("/ch", createChannel)
 	router.GET("/ch/new", newChannel)
 	router.GET("/rss/bydate", getItemsByDate)
 
@@ -125,6 +124,7 @@ func main() {
 	router.Run(":8080") // nolint: errcheck
 }
 
+// TODO: from web
 func newChannel(c *gin.Context) {
 	url := c.Query("url")
 	if url == "" {
@@ -154,13 +154,9 @@ func newChannel(c *gin.Context) {
 		ch.Validate()
 		ch.Url = url
 		database.DB.Create(&ch)
-		reloadChannels()
+		_ = reloadChannels() // TODO: check error
 		c.JSON(http.StatusOK, ch)
-	} else {
-		fmt.Printf("Skipping...Found: <%s>\n", url)
 	}
-	fmt.Printf("Response Status: %s\n", resp.Status)
-	fmt.Printf("Response Body (partial): %s...\n", body[:50]) // Print a partial body
 }
 
 func downChannel(c *gin.Context) {
@@ -199,28 +195,24 @@ func downChannel(c *gin.Context) {
 			database.DB.Save(&item)
 		}
 	}
-	c.HTML(http.StatusOK, "index.html", gin.H{
-		"chs":   copyChannels(selected_ch_id),
-		"items": ch.Items,
-		"title": ch.Title,
-		"chid":  chid,
-	})
+	c.Redirect(http.StatusMovedPermanently, fmt.Sprintf("/rss/%d", selected_ch_id))
+	// c.HTML(http.StatusOK, "index.html", gin.H{
+	// 	"chs":   copyChannels(selected_ch_id),
+	// 	"items": ch.Items,
+	// 	"title": ch.Title,
+	// 	"chid":  chid,
+	// })
 }
 
 func getPage(c *gin.Context) {
 	var chs []models.RssChannel
 	var items []models.RssItem
-	var limit int = 5
-	var offset int = 0
+	var offset = 0
 	chid := c.Param("id")
 	if chid == "" {
 		chid = "1"
 	}
 	id, _ := strconv.Atoi(chid)
-	count := c.Query("count")
-	if count != "" {
-		limit, _ = strconv.Atoi(count)
-	}
 	start := c.Query("start")
 	if start != "" {
 		offset, _ = strconv.Atoi(start)
@@ -229,7 +221,7 @@ func getPage(c *gin.Context) {
 		fmt.Printf("Che Error: <%s>\n", err)
 	}
 	if len(chs) > 0 {
-		if err := getItemsByChannel(&items, id, limit, offset); err != nil {
+		if err := getItemsByChannel(&items, id, appSettings.ItemsPerPage, offset); err != nil {
 			fmt.Printf("It Error: <%s>\n", err)
 		}
 	}
@@ -250,33 +242,6 @@ func getPage(c *gin.Context) {
 		"title": title,
 		"chid":  chid,
 	})
-}
-
-func createChannel(c *gin.Context) {
-	url := c.Query("url")
-	if url == "" {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Empty url"})
-		return
-	}
-	var ch models.RssChannel
-	// ShouldBindXML does not fit beacause of error with no UTF encodings
-	// so reading POST data manually
-	request := c.Request
-	body, _ := io.ReadAll(request.Body)
-	defer request.Body.Close()
-	ch.LoadFromXml(body)
-	// fmt.Println(ch)
-	var ch0 models.RssChannel
-	if err := database.DB.First(&ch0, "url = ?", url).Error; err != nil {
-		fmt.Printf("Not found: <%s>\n", url)
-		fmt.Printf("Title: <%s>\n", ch.Title)
-		ch.Validate()
-		ch.Url = url
-		database.DB.Create(&ch)
-		c.JSON(http.StatusOK, ch)
-	} else {
-		fmt.Printf("Skipping...Found: <%s>\n", url)
-	}
 }
 
 func getItemsByDate(c *gin.Context) {

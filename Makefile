@@ -1,4 +1,6 @@
-.PHONY: build lint
+.PHONY: test build lint
+
+all: test lint build
 
 build:
 	go build -o ./rsshub ./main.go

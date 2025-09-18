@@ -4,11 +4,14 @@
 - Gintonic
 
 ## TODO:
+- postgresql
+- e2e tests
 - Display/(redirect to new ch page) if there is no items/channels
 - Dispay errors on web
 - If there is no ch...
 - If there is no it: message
 - Mark item with channels sign (for displaying mixed channels f.e. selection by date)
+- Style for saved items
 - `Error unmarshalling: xml: encoding "ISO-8859-1" declared but Decoder.CharsetReader is nil`
 - Strip spaces (Item::Link)
 - 'Link'

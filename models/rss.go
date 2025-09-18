@@ -49,7 +49,7 @@ func (rss *RssChannel) LoadFromXml(content []byte) error {
 	// return xml.Unmarshal(content, rss)
 }
 
-func (rss *RssChannel) Validate() error {
+func (rss *RssChannel) Validate() {
 	for _, link := range rss.Links {
 		if link != "" {
 			rss.Link = strings.TrimSpace(link) // TODO: trim while unmarshalling
@@ -72,7 +72,6 @@ func (rss *RssChannel) Validate() error {
 			}
 		}
 	}
-	return nil
 }
 
 func (it *RssItem) UnescapeDescr() template.HTML {
@@ -88,5 +87,6 @@ func channelFromFile(rss *RssChannel, file string) error {
 	if err != nil {
 		return err
 	}
-	return rss.Validate()
+	rss.Validate()
+	return nil
 }

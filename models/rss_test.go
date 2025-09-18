@@ -50,7 +50,9 @@ func TestXmlUnmarshall(t *testing.T) {
 			continue
 		}
 		var rss RssChannel
-		channelFromFile(&rss, filepath.Join(testDataDir, file))
+		if err := channelFromFile(&rss, filepath.Join(testDataDir, file)); err != nil {
+			t.Errorf("Error loading from file: %s", err)
+		}
 		// t.Logf("Link:<%s>", rss.Link)
 		its := rss.Items
 		if len(its) == 0 {
@@ -59,7 +61,7 @@ func TestXmlUnmarshall(t *testing.T) {
 		for _, item := range its {
 			// t.Logf("%s", item.PubDate.Format(time.RFC1123))
 			if item.PubDate.IsZero() {
-				t.Errorf("###### Pub Date is zero: %s", file)
+				t.Errorf("Pub Date is zero: %s", file)
 			}
 		}
 	}
