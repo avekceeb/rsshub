@@ -36,9 +36,9 @@
         <div id="rss">
             <h1>
                 {{ .title }}
-                {{ if .chid }}
-                <a href="/rss/edit/{{ .chid }}">&nbsp;edit</a>
-                <a href="/rss/down/{{ .chid }}">&nbsp;update</a>
+                {{ if .chid }}&nbsp;
+                <a href="/rss/edit/{{ .chid }}">edit</a>&nbsp;
+                <a href="/rss/down/{{ .chid }}">update</a>
                 {{ end }}
             </h1>
             <ul>
@@ -79,8 +79,7 @@
                     <span class="indicator-val">56.9</span>
                 </li>
                 <li>
-                    <span class="indicator-name">blah</span>
-                    <span class="indicator-val">45/67</span>
+                    <a href="/reset">reset</a>
                 </li>
             </ul>
         </div>

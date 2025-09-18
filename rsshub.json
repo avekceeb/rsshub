@@ -1,0 +1,109 @@
+{
+    "dbPath": "rsshub.db",
+    "webTimeout": 30,
+    "itemsPerPage": 30,
+    "channels": [
+        {
+            "name": "Gazeta do Povo: Opiniao",
+            "url": "https://www.gazetadopovo.com.br/feed/rss/opiniao.xml",
+            "lang": "pt",
+            "active": true
+        },
+        {
+            "name": "Folha do SP: Opiniao",
+            "url": "https://feeds.folha.uol.com.br/opiniao/rss091.xml",
+            "lang": "pt",
+            "active": true
+        },
+        {
+            "name": "Folha do SP: Em cima da hora",
+            "url": "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml",
+            "lang": "pt",
+            "active": true
+        },
+        {
+            "name": "Noticias ao minuto",
+            "url": "https://www.noticiasaominuto.com.br/rss/ultima-hora",
+            "lang": "pt",
+            "active": true
+        },
+        {
+            "name": "Camara",
+            "url": "https://www.camara.leg.br/noticias/rss/ultimas-noticias",
+            "lang": "pt",
+            "active": true
+        },
+        {
+            "name": "Globo",
+            "url": "http://pox.globo.com/rss/valor",
+            "lang": "pt",
+            "active": false
+        },
+        {
+            "name": "France24",
+            "url": "https://www.france24.com/fr/rss",
+            "lang": "fr",
+            "active": false
+        },
+        {
+            "name": "Le Figaro",
+            "url": "https://www.lefigaro.fr/rss/figaro_actualites.xml",
+            "lang": "fr",
+            "active": false
+        },
+        {
+            "name": "Les Echoes Politique",
+            "url": "https://services.lesechos.fr/rss/les-echos-politique.xml",
+            "lang": "fr",
+            "active": false
+        },
+        {
+            "name": "Les Echoes Monde",
+            "url": "https://services.lesechos.fr/rss/les-echos-monde.xml",
+            "lang": "fr",
+            "active": false
+        },
+        {
+            "name": "Le Monde",
+            "url": "https://www.lemonde.fr/rss/une.xml",
+            "lang": "fr",
+            "active": false
+        },
+        {
+            "name": "Paris Match",
+            "url": "https://cdn1-parismatch.lanmedia.fr/var/exports/rss/rss.xml",
+            "lang": "fr",
+            "active": false
+        },
+        {
+            "name": "RTL",
+            "url": "https://5minutes.rtl.lu/rss/headlines",
+            "lang": "fr",
+            "active": false
+        },
+        {
+            "name": "RFI",
+            "url": "https://www.rfi.fr/fr/rss",
+            "lang": "fr",
+            "active": false
+        },
+        {
+            "name": "BBC World",
+            "url": "http://feeds.bbci.co.uk/news/world/rss.xml",
+            "lang": "en",
+            "active": false
+        },
+        {
+            "name": "CNN",
+            "url": "http://rss.cnn.com/rss/edition.rss",
+            "lang": "en",
+            "active": false
+        },
+        {
+            "name": "RBC",
+            "url": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss",
+            "lang": "ru",
+            "active": false
+        }
+    ]
+}

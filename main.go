@@ -1,10 +1,13 @@
 package main
 
 import (
+	"encoding/json"
+	"flag"
 	"fmt"
 	"io"
 	"net/http"
 	"net/url"
+	"os"
 	"rsshub/database"
 	"rsshub/models"
 	"slices"
@@ -16,6 +19,7 @@ import (
 
 var httpClient *http.Client
 var allChannels []models.RssChannel
+var appSettings models.AppSettings
 
 func reloadChannels() error {
 	return database.DB.Find(&allChannels).Error
@@ -45,8 +49,48 @@ func getItemsByChannel(items *[]models.RssItem, channelId int, limit int, offset
 		Error
 }
 
+func doesItemExist(item *models.RssItem) bool {
+	var existing models.RssItem // TODO: is there a way to check just count
+	if err := database.DB.First(
+		&existing,
+		"ch_id = ? and title = ?",
+		item.ChId,
+		item.Title).Error; err != nil {
+		return false
+	}
+	return true
+}
+
+func doesChannelExist(ch *models.RssChannel) bool {
+	var existing models.RssChannel
+	if err := database.DB.First(
+		&existing,
+		"url = ?",
+		ch.Url).Error; err != nil {
+		return false
+	}
+	return true
+}
+
+func LoadAppSettings(configPath string, config *models.AppSettings) {
+	if _, err := os.Stat(configPath); err == nil {
+		var data []byte
+		data, _ = os.ReadFile(configPath)
+		_ = json.Unmarshal(data, config)
+	} else {
+		fmt.Printf("File <> not found, skipping\n")
+	}
+}
+
 func main() {
-	database.ConnectDatabase()
+	configPath := flag.String("config", "", "Initial config file")
+	flag.Parse()
+	appSettings = models.AppSettings{DbPath: "test.db", ItemsPerPage: 25, DefaultChannels: []models.UserChannel{}}
+	if *configPath != "" {
+		LoadAppSettings(*configPath, &appSettings)
+	}
+	fmt.Printf("\n%v\n", appSettings)
+	database.ConnectDatabase(appSettings.DbPath)
 	database.DB.AutoMigrate(&models.RssItem{})    // nolint: errcheck
 	database.DB.AutoMigrate(&models.RssChannel{}) // nolint: errcheck
 
@@ -58,7 +102,7 @@ func main() {
 		Transport: &http.Transport{
 			Proxy: nil,
 		},
-		Timeout: 10 * time.Second, // Set a timeout for the client
+		Timeout: time.Duration(appSettings.WebTimeout) * time.Second, // Set a timeout for the client
 	}
 
 	router := gin.Default()
@@ -67,13 +111,16 @@ func main() {
 	router.StaticFS("/static", http.Dir("www/static"))
 	router.StaticFile("/favicon.ico", "./www/favicon.ico")
 
+	router.GET("/", func(c *gin.Context) {
+		c.Redirect(http.StatusMovedPermanently, "/rss/1")
+	})
 	router.GET("/rss/:id", getPage)
 	router.GET("/rss/down/:id", downChannel)
 	router.POST("/ch", createChannel)
 	router.GET("/ch/new", newChannel)
-	router.GET("/ch/:id", getChannel)
-	router.GET("/ch/:id/items", getItemsZZZ)
 	router.GET("/rss/bydate", getItemsByDate)
+
+	router.GET("/reset", resetToDefault)
 
 	router.Run(":8080") // nolint: errcheck
 }
@@ -143,11 +190,14 @@ func downChannel(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, err)
 	}
 	ch.Validate()
-	// TODO: update ch.Date
-	// TODO: check duplicate/old items and push to DB check by title+date
 	for _, item := range ch.Items {
+		// TODO: update ch.Date
+		// TODO: find most recent item and set its time to channel
 		item.ChId = uint(selected_ch_id)
-		database.DB.Save(&item)
+		// check duplicate/old items and push to DB check by title+date
+		if !doesItemExist(&item) {
+			database.DB.Save(&item)
+		}
 	}
 	c.HTML(http.StatusOK, "index.html", gin.H{
 		"chs":   copyChannels(selected_ch_id),
@@ -183,29 +233,23 @@ func getPage(c *gin.Context) {
 			fmt.Printf("It Error: <%s>\n", err)
 		}
 	}
+	// TODO: if there is no items at all?
 	// TODO: common code
+	title := "...."
 	idx := slices.IndexFunc(chs,
 		func(c models.RssChannel) bool {
 			return c.Id == uint(id)
 		})
-	chs[idx].Selected = true
+	if idx >= 1 {
+		chs[idx].Selected = true
+		title = chs[idx].Title
+	}
 	c.HTML(http.StatusOK, "index.html", gin.H{
 		"chs":   chs,
 		"items": items,
-		"title": chs[idx].Title, // TODO: how to get current Title?
+		"title": title,
 		"chid":  chid,
 	})
-}
-
-func getChannel(c *gin.Context) {
-	id := c.Param("id")
-	var ch models.RssChannel
-	if err := database.DB.First(&ch, id).Error; err != nil {
-		c.JSON(http.StatusNotFound, gin.H{"error": "Channel not found"})
-		return
-	}
-	fmt.Printf("Items:<%d>\n", len(ch.Items))
-	c.JSON(http.StatusOK, ch)
 }
 
 func createChannel(c *gin.Context) {
@@ -235,17 +279,6 @@ func createChannel(c *gin.Context) {
 	}
 }
 
-func getItemsZZZ(c *gin.Context) {
-	chid := c.Param("id")
-	var items []models.RssItem
-	if err := database.DB.Find(&items, "ch_id = ?", chid).Error; err == nil {
-		fmt.Printf("Not found: <%s>\n", chid)
-		c.JSON(http.StatusOK, items)
-	} else {
-		fmt.Printf("Not Found: <%s>\n", chid)
-	}
-}
-
 func getItemsByDate(c *gin.Context) {
 	d := c.Query("date")
 	if d == "" {
@@ -263,4 +296,15 @@ func getItemsByDate(c *gin.Context) {
 		"title": fmt.Sprintf("News around %s", ds),
 		"chid":  "",
 	})
+}
+
+func resetToDefault(c *gin.Context) {
+	database.DB.Where("keep == ?", false).Delete(&models.RssItem{})
+	for _, uch := range appSettings.DefaultChannels {
+		ch := models.RssChannel{Url: uch.Url, Title: uch.Name}
+		if !doesChannelExist(&ch) {
+			database.DB.Save(&ch)
+		}
+	}
+	c.Redirect(http.StatusMovedPermanently, "/rss/1")
 }
