@@ -41,6 +41,14 @@ func copyChannels(selected_idx int) []models.RssChannel {
 	return chs
 }
 
+func backgroundJob() {
+	for {
+		// do some job
+		fmt.Println(time.Now().UTC())
+		time.Sleep(time.Duration(appSettings.CheckUpdatesMinutes) * time.Second)
+	}
+}
+
 func getItemsByChannel(items *[]models.RssItem, channelId int, limit int, offset int) error {
 	return database.DB.
 		Order("pub_date desc").
@@ -80,48 +88,6 @@ func LoadAppSettings(configPath string, config *models.AppSettings) {
 	} else {
 		fmt.Printf("File <> not found, skipping\n")
 	}
-}
-
-func main() {
-	configPath := flag.String("config", "", "Initial config file")
-	flag.Parse()
-	appSettings = models.AppSettings{DbPath: "test.db", ItemsPerPage: 25, DefaultChannels: []models.UserChannel{}}
-	if *configPath != "" {
-		LoadAppSettings(*configPath, &appSettings)
-	}
-	fmt.Printf("\n%v\n", appSettings)
-	database.ConnectDatabase(appSettings.DbPath)
-	database.DB.AutoMigrate(&models.RssItem{})    // nolint: errcheck
-	database.DB.AutoMigrate(&models.RssChannel{}) // nolint: errcheck
-
-	if err := reloadChannels(); err != nil {
-		fmt.Printf("Error loading channels: %s", err)
-	}
-
-	httpClient = &http.Client{
-		Transport: &http.Transport{
-			Proxy: nil,
-		},
-		Timeout: time.Duration(appSettings.WebTimeout) * time.Second, // Set a timeout for the client
-	}
-
-	router := gin.Default()
-
-	router.LoadHTMLGlob("www/templates/*")
-	router.StaticFS("/static", http.Dir("www/static"))
-	router.StaticFile("/favicon.ico", "./www/favicon.ico")
-
-	router.GET("/", func(c *gin.Context) {
-		c.Redirect(http.StatusMovedPermanently, "/rss/1")
-	})
-	router.GET("/rss/:id", getPage)
-	router.GET("/rss/down/:id", downChannel)
-	router.GET("/ch/new", newChannel)
-	router.GET("/rss/bydate", getItemsByDate)
-
-	router.GET("/reset", resetToDefault)
-
-	router.Run(":8080") // nolint: errcheck
 }
 
 // TODO: from web
@@ -204,6 +170,33 @@ func downChannel(c *gin.Context) {
 	// })
 }
 
+func updateChannel(c *gin.Context) {
+	chid := c.Param("id")
+	id, _ := strconv.Atoi(chid) // TODO: errcheck
+	// TODO: validate if empty etc
+	title := c.PostForm("channel-title")
+	url := c.PostForm("channel-url")
+	fmt.Printf("[%s] %s: %s", chid, title, url)
+	ch := models.RssChannel{Id: uint(id)}
+	database.DB.Model(&ch).Updates(models.RssChannel{Title: title, Url: url})
+	c.Redirect(http.StatusMovedPermanently, fmt.Sprintf("/rss/%s", chid))
+}
+
+func editChannel(c *gin.Context) {
+	chid := c.Param("id")
+	if chid == "" {
+		chid = "1"
+	}
+	var ch models.RssChannel
+	if err := database.DB.First(&ch, chid).Error; err != nil {
+		fmt.Printf("Ch not found: <%s>\n", chid)
+		return
+	}
+	c.HTML(http.StatusOK, "edit-channel.html", gin.H{
+		"ch": ch,
+	})
+}
+
 func getPage(c *gin.Context) {
 	var chs []models.RssChannel
 	var items []models.RssItem
@@ -272,4 +265,81 @@ func resetToDefault(c *gin.Context) {
 		}
 	}
 	c.Redirect(http.StatusMovedPermanently, "/rss/1")
+}
+
+func main() {
+	configPath := flag.String("config", "", "Initial config file")
+	flag.Parse()
+	appSettings = models.AppSettings{
+		DbPath:              "rsshub.db",
+		ItemsPerPage:        25,
+		CheckUpdatesMinutes: 60,
+		DefaultChannels:     []models.UserChannel{}}
+	if *configPath != "" {
+		LoadAppSettings(*configPath, &appSettings)
+	}
+	fmt.Printf("\n%v\n", appSettings)
+	database.ConnectDatabase(appSettings.DbPath)
+	database.DB.AutoMigrate(&models.RssItem{})    // nolint: errcheck
+	database.DB.AutoMigrate(&models.RssChannel{}) // nolint: errcheck
+
+	if err := reloadChannels(); err != nil {
+		fmt.Printf("Error loading channels: %s", err)
+	}
+
+	httpClient = &http.Client{
+		Transport: &http.Transport{
+			Proxy: nil,
+		},
+		Timeout: time.Duration(appSettings.WebTimeoutSeconds) * time.Second, // Set a timeout for the client
+	}
+
+	router := gin.Default()
+
+	router.LoadHTMLGlob("www/templates/*")
+	router.StaticFS("/static", http.Dir("www/static"))
+	router.StaticFile("/favicon.ico", "./www/favicon.ico")
+
+	router.GET("/", func(c *gin.Context) {
+		c.Redirect(http.StatusMovedPermanently, "/rss/1")
+	})
+	router.GET("/rss/:id", getPage)
+	router.GET("/rss/down/:id", downChannel)
+
+	// edit channel
+	router.GET("/rss/edit/:id", editChannel)
+	router.POST("/rss/change/:id", updateChannel)
+
+	router.GET("/ch/new", newChannel)
+	router.GET("/rss/bydate", getItemsByDate)
+
+	router.GET("/reset", resetToDefault)
+
+	router.GET("/item/:id/set-keep", func(c *gin.Context) {
+		it_id := c.Param("id")
+		if err := database.DB.
+			Model(&models.RssItem{}).
+			Where("id = ?", it_id).
+			Update("keep", true).Error; err != nil {
+			c.String(http.StatusBadRequest, fmt.Sprintf("Item [%s] update error: %s", it_id, err))
+		} else {
+			c.String(http.StatusOK, fmt.Sprintf("Item [%s] updated", it_id))
+		}
+	})
+
+	router.GET("/item/:id/unset-keep", func(c *gin.Context) {
+		it_id := c.Param("id")
+		if err := database.DB.
+			Model(&models.RssItem{}).
+			Where("id = ?", it_id).
+			Update("keep", false).Error; err != nil {
+			c.String(http.StatusBadRequest, fmt.Sprintf("Item [%s] update error: %s", it_id, err))
+		} else {
+			c.String(http.StatusOK, fmt.Sprintf("Item [%s] updated", it_id))
+		}
+	})
+
+	go backgroundJob()
+
+	router.Run(":8080") // nolint: errcheck
 }

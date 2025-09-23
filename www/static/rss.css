@@ -64,11 +64,11 @@ ul.rss-meta>li>a.rss-tag::before {
     content: '#';
 }
 
-ul.rss-meta>li>a.rss-starred::before {
-    content: "\2605 save";
+ul.rss-meta>li>a.rss-save::before {
+    content: "\2605";
 }
-/* 
-ul.rss-meta>li>a.rss-starred:hover {
-    color: cadetblue;
-    cursor: pointer;
-} */
+
+ul.rss-meta>li>a.rss-unsave::before {
+    color: maroon;
+    content: "\2605";
+}

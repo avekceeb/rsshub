@@ -6,8 +6,10 @@ type UserChannel struct {
 }
 
 type AppSettings struct {
-	DbPath          string        `json:"dbPath"       gorm:"-"`
-	ItemsPerPage    int           `json:"itemsPerPage"`
-	WebTimeout      int           `json:"webTimeout"`
-	DefaultChannels []UserChannel `json:"channels"     gorm:"-"`
+	DbPath              string        `json:"dbPath"            gorm:"-"`
+	ItemsPerPage        int           `json:"itemsPerPage"`
+	WebTimeoutSeconds   int           `json:"webTimeoutSeconds"`
+	KeepItemsDays       int           `json:"keepItemsDays"`
+	CheckUpdatesMinutes int           `json:"checkUpdatesMinutes"`
+	DefaultChannels     []UserChannel `json:"channels"           gorm:"-"`
 }

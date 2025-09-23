@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/static/light-theme.css" type="text/css">
     <link rel="stylesheet" href="/static/three-column.css" type="text/css">
     <link rel="stylesheet" href="/static/rss.css" type="text/css">
+    <script src="/static/rsshub.js" charset='utf-8'></script>
 </head>
 
 <body>
@@ -57,7 +58,14 @@
                             <a class="rss-tag" href="#">tag-todo</a>
                         </li>
                         <li>
-                            <a class="rss-starred" href="#"></a>
+                            <!-- TODO: reset class after update -->
+                            {{ if .Keep }}
+                            <a class="rss-unsave" title="don't keep it!" href="#"
+                               onclick="ajaxGet('/item/{{ .Id }}/unset-keep'); return false;"></a>
+                            {{ else }}
+                            <a class="rss-save" title="keep forever!" href="#"
+                            onclick="ajaxGet('/item/{{ .Id }}/set-keep'); return false;"></a>
+                            {{ end }}
                         </li>
                     </ul>
                 </li>
@@ -75,8 +83,7 @@
                     <span class="indicator-val">123</span>
                 </li>
                 <li>
-                    <span class="indicator-name">blah</span>
-                    <span class="indicator-val">56.9</span>
+                    <a href="#">test</a>
                 </li>
                 <li>
                     <a href="/reset">reset</a>

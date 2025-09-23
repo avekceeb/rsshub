@@ -1,7 +1,9 @@
 {
     "dbPath": "rsshub.db",
-    "webTimeout": 30,
+    "webTimeoutSeconds": 30,
     "itemsPerPage": 30,
+    "keepItemsDays": 7,
+    "checkUpdatesMinutes": 60,
     "channels": [
         {
             "name": "Gazeta do Povo: Opiniao",
