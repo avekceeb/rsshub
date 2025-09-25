@@ -12,18 +12,19 @@ import (
 )
 
 type RssChannel struct {
-	XMLName  xml.Name  `xml:"rss"                   json:"-"      gorm:"-"`
-	Id       uint      `xml:"-"                     json:"id"     gorm:"primaryKey;autoIncrement:true"`
-	Url      string    `xml:"-"                     json:"url"`
-	Title    string    `xml:"channel>title"         json:"title"`
-	Descr    string    `xml:"channel>description"   json:"desr"`
-	Link     string    `xml:"-"                     json:"link"`
-	Links    []string  `xml:"channel>link"          json:"-"      gorm:"-"` // <link> <atom:link> <atom10:link>
-	Build    RfcTime   `xml:"channel>lastBuildDate" json:"build"`
-	PubDate  RfcTime   `xml:"channel>pubDate"       json:"pub"    gorm:"-"`
-	Lang     string    `xml:"channel>language"      json:"lang"`
-	Items    []RssItem `xml:"channel>item"          json:"-"      gorm:"foreignKey:ChId"`
-	Selected bool      `xml:"-"                     json:"-"      gorm:"-"` // TODO: get rid of it
+	XMLName      xml.Name  `xml:"rss"                   json:"-"      gorm:"-"`
+	Id           uint      `xml:"-"                     json:"id"     gorm:"primaryKey;autoIncrement:true"`
+	Url          string    `xml:"-"                     json:"url"`
+	Title        string    `xml:"channel>title"         json:"title"`
+	Descr        string    `xml:"channel>description"   json:"desr"`
+	Link         string    `xml:"-"                     json:"link"`
+	Links        []string  `xml:"channel>link"          json:"-"      gorm:"-"` // <link> <atom:link> <atom10:link>
+	Build        RfcTime   `xml:"channel>lastBuildDate" json:"build"`
+	PubDate      RfcTime   `xml:"channel>pubDate"       json:"pub"    gorm:"-"`
+	Lang         string    `xml:"channel>language"      json:"lang"`
+	Items        []RssItem `xml:"channel>item"          json:"-"      gorm:"foreignKey:ChId"`
+	LastUpdateOK bool      `xml:"-"`
+	Selected     bool      `xml:"-"                     json:"-"      gorm:"-"` // TODO: get rid of it
 }
 
 type RssItem struct {
@@ -58,6 +59,7 @@ func (rss *RssChannel) Validate() {
 	}
 	rss.Title = strings.TrimSpace(rss.Title)
 	rss.Descr = strings.TrimSpace(rss.Descr)
+	latestItemTime := RfcTime{}
 	for i, item := range rss.Items {
 		rss.Items[i].Title = strings.TrimSpace(item.Title)
 		rss.Items[i].Link = strings.TrimSpace(item.Link)
@@ -68,9 +70,19 @@ func (rss *RssChannel) Validate() {
 			} else if !rss.PubDate.IsZero() {
 				rss.Items[i].PubDate = rss.PubDate
 			} else {
-				rss.Items[i].PubDate = RfcTime(time.Now())
+				rss.Items[i].PubDate = RfcTime(time.Now()) // TODO: take it once?
+			}
+		} else {
+			if time.Time(item.PubDate).After(time.Time(latestItemTime)) {
+				latestItemTime = item.PubDate
 			}
 		}
+	}
+	if time.Time(latestItemTime).After(time.Time(rss.Build)) {
+		rss.Build = latestItemTime
+	}
+	if rss.Build.IsZero() {
+		rss.Build = RfcTime(time.Now())
 	}
 }
 

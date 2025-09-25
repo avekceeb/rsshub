@@ -21,8 +21,11 @@ var httpClient *http.Client
 var allChannels []models.RssChannel
 var appSettings models.AppSettings
 
-func reloadChannels() error {
-	return database.DB.Find(&allChannels).Error
+func reloadChannels() {
+	err := database.DB.Find(&allChannels).Error
+	if err != nil {
+		fmt.Printf("Error reloading: %s\n", err)
+	}
 }
 
 func copyChannels(selected_idx int) []models.RssChannel {
@@ -43,9 +46,12 @@ func copyChannels(selected_idx int) []models.RssChannel {
 
 func backgroundJob() {
 	for {
-		// do some job
-		fmt.Println(time.Now().UTC())
-		time.Sleep(time.Duration(appSettings.CheckUpdatesMinutes) * time.Second)
+		for _, ch := range allChannels {
+			fmt.Printf("%s [%s] download\n", time.Now().UTC(), ch.Title)
+			doChannelDownload(&ch)
+			time.Sleep(5 * time.Second)
+		}
+		time.Sleep(time.Duration(appSettings.CheckUpdatesMinutes) * time.Minute)
 	}
 }
 
@@ -120,22 +126,12 @@ func newChannel(c *gin.Context) {
 		ch.Validate()
 		ch.Url = url
 		database.DB.Create(&ch)
-		_ = reloadChannels() // TODO: check error
+		reloadChannels() // TODO: check error
 		c.JSON(http.StatusOK, ch)
 	}
 }
 
-func downChannel(c *gin.Context) {
-	chid := c.Param("id")
-	if chid == "" {
-		chid = "1"
-	}
-	selected_ch_id, _ := strconv.Atoi(chid)
-	var ch models.RssChannel
-	if err := database.DB.First(&ch, chid).Error; err != nil {
-		fmt.Printf("Ch not found: <%s>\n", chid)
-		return
-	}
+func doChannelDownload(ch *models.RssChannel) {
 	resp, err := httpClient.Get(ch.Url)
 	if err != nil {
 		fmt.Printf("Error making request: %v\n", err)
@@ -149,55 +145,102 @@ func downChannel(c *gin.Context) {
 	}
 	if err := ch.LoadFromXml(body); err != nil {
 		fmt.Printf("Error Decoding Xml: %v\n", err)
-		c.JSON(http.StatusBadRequest, err)
+		return
 	}
 	ch.Validate()
+	// database.DB.Model(&models.RssChannel{}).
+	// 	Where("id = ?", ch.Id).Update("build", ch.Build)
+	database.DB.Model(&ch).Updates(models.RssChannel{Build: ch.Build, LastUpdateOK: true})
 	for _, item := range ch.Items {
-		// TODO: update ch.Date
-		// TODO: find most recent item and set its time to channel
-		item.ChId = uint(selected_ch_id)
+		item.ChId = ch.Id
 		// check duplicate/old items and push to DB check by title+date
 		if !doesItemExist(&item) {
 			database.DB.Save(&item)
+		} else {
+			fmt.Printf("Item already exists: %s!\n", item.Title)
 		}
 	}
-	c.Redirect(http.StatusMovedPermanently, fmt.Sprintf("/rss/%d", selected_ch_id))
-	// c.HTML(http.StatusOK, "index.html", gin.H{
-	// 	"chs":   copyChannels(selected_ch_id),
-	// 	"items": ch.Items,
-	// 	"title": ch.Title,
-	// 	"chid":  chid,
-	// })
 }
 
-func updateChannel(c *gin.Context) {
-	chid := c.Param("id")
-	id, _ := strconv.Atoi(chid) // TODO: errcheck
-	// TODO: validate if empty etc
-	title := c.PostForm("channel-title")
-	url := c.PostForm("channel-url")
-	fmt.Printf("[%s] %s: %s", chid, title, url)
-	ch := models.RssChannel{Id: uint(id)}
-	database.DB.Model(&ch).Updates(models.RssChannel{Title: title, Url: url})
-	c.Redirect(http.StatusMovedPermanently, fmt.Sprintf("/rss/%s", chid))
-}
-
-func editChannel(c *gin.Context) {
+func deleteChannel(c *gin.Context) {
 	chid := c.Param("id")
 	if chid == "" {
-		chid = "1"
+		fmt.Println("Error deleting channel: no ch id!")
 	}
 	var ch models.RssChannel
 	if err := database.DB.First(&ch, chid).Error; err != nil {
 		fmt.Printf("Ch not found: <%s>\n", chid)
 		return
 	}
+	if err := database.DB.Where("ch_id = ?", chid).Delete(&models.RssItem{}).Error; err != nil {
+		fmt.Printf("Error deleting items: %s\n", err)
+		return
+	}
+	database.DB.Delete(&ch)
+	c.Redirect(http.StatusMovedPermanently, "/")
+}
+
+func downChannel(c *gin.Context) {
+	chid := c.Param("id")
+	if chid == "" { // TODO: error
+		chid = "1"
+	}
+	selected_ch_id, _ := strconv.Atoi(chid)
+	var ch models.RssChannel
+	if err := database.DB.First(&ch, chid).Error; err != nil {
+		fmt.Printf("Ch not found: <%s>\n", chid)
+		return
+	}
+	doChannelDownload(&ch)
+	c.Redirect(http.StatusMovedPermanently, fmt.Sprintf("/rss/%d", selected_ch_id))
+}
+
+func updateChannel(c *gin.Context) {
+	chid := c.PostForm("channel-id")
+	if chid == "" {
+		chid = "0"
+	}
+	id, _ := strconv.Atoi(chid) // TODO: errcheck
+	// TODO: validate if empty etc
+	title := c.PostForm("channel-title")
+	url := c.PostForm("channel-url")
+	lang := c.PostForm("channel-lang")
+	descr := c.PostForm("channel-descr")
+	ch := models.RssChannel{Id: uint(id)}
+	if id == 0 {
+		ch.Title = title
+		ch.Descr = descr
+		ch.Lang = lang
+		ch.Validate()
+		ch.Url = url
+		database.DB.Create(&ch)
+		id = int(ch.Id)
+	} else {
+		database.DB.Model(&ch).Updates(
+			models.RssChannel{Title: title, Url: url, Descr: descr, Lang: lang})
+	}
+	reloadChannels() // TODO: check error
+	c.Redirect(http.StatusMovedPermanently, fmt.Sprintf("/rss/%d", id))
+}
+
+func editChannel(c *gin.Context) {
+	chid := c.Query("chid")
+	var ch models.RssChannel
+	pageTitle := "New channel"
+	if chid != "" {
+		if err := database.DB.First(&ch, chid).Error; err != nil {
+			fmt.Printf("Ch not found: <%s>\n", chid)
+		} else {
+			pageTitle = "Edit channel"
+		}
+	}
 	c.HTML(http.StatusOK, "edit-channel.html", gin.H{
-		"ch": ch,
+		"pageTitle": pageTitle,
+		"ch":        ch,
 	})
 }
 
-func getPage(c *gin.Context) {
+func getChannel(c *gin.Context) {
 	var chs []models.RssChannel
 	var items []models.RssItem
 	var offset = 0
@@ -225,7 +268,7 @@ func getPage(c *gin.Context) {
 		func(c models.RssChannel) bool {
 			return c.Id == uint(id)
 		})
-	if idx >= 1 {
+	if idx >= 0 {
 		chs[idx].Selected = true
 		title = chs[idx].Title
 	}
@@ -283,9 +326,7 @@ func main() {
 	database.DB.AutoMigrate(&models.RssItem{})    // nolint: errcheck
 	database.DB.AutoMigrate(&models.RssChannel{}) // nolint: errcheck
 
-	if err := reloadChannels(); err != nil {
-		fmt.Printf("Error loading channels: %s", err)
-	}
+	reloadChannels()
 
 	httpClient = &http.Client{
 		Transport: &http.Transport{
@@ -303,12 +344,13 @@ func main() {
 	router.GET("/", func(c *gin.Context) {
 		c.Redirect(http.StatusMovedPermanently, "/rss/1")
 	})
-	router.GET("/rss/:id", getPage)
+	router.GET("/rss/:id", getChannel)
 	router.GET("/rss/down/:id", downChannel)
+	router.GET("/rss/delete/:id", deleteChannel)
 
 	// edit channel
-	router.GET("/rss/edit/:id", editChannel)
-	router.POST("/rss/change/:id", updateChannel)
+	router.GET("/rss/edit", editChannel)
+	router.POST("/rss/update", updateChannel)
 
 	router.GET("/ch/new", newChannel)
 	router.GET("/rss/bydate", getItemsByDate)

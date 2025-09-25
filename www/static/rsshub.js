@@ -15,3 +15,11 @@ function ajaxGet(url) {
     };
     xhr.send(null);
 }
+
+function askBeforeRequest(url, msg) {
+    msg = msg || "Are you sure?"
+    if (confirm(msg)) {
+        // ajaxGet(url);
+        window.open(url,'_self');
+    }
+}

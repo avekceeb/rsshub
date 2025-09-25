@@ -29,16 +29,34 @@
 
         <div id="middle" class="column">
             <div id="rss">
-
-                <form action="/rss/change/{{ .ch.Id }}" method="post" name="update-channel" id="update-channel">
+                <h1>{{ .pageTitle }}</h1>
+                <form action="/rss/update" method="post" name="update-channel" id="update-channel">
+                    <input type="hidden" id="channel-id" name="channel-id" value="{{ .ch.Id }}"/>
                     <input id="channel-title" name="channel-title" type="text" size="50"
-                           value='{{ .ch.Title }}'
+                           value="{{ .ch.Title }}"
                            placeholder="Channel's name"/>
                     <br /><br />
                     <input id="channel-url" name="channel-url" type="text" size="50"
-                           value='{{ .ch.Url }}'
+                           value="{{ .ch.Url }}"
                            placeholder="Channel's url"/>
                     <br /><br />
+                    <input id="channel-lang" name="channel-lang" type="text" size="50"
+                           value="{{ .ch.Lang }}"
+                           placeholder="Channel's Lang"/>
+                    <br /><br />
+                    <input id="channel-descr" name="channel-descr" type="text" size="50"
+                           value="{{ .ch.Descr }}"
+                           placeholder="Channel's description"/>
+                    <br /><br />
+                    <p>{{ .ch.Build.ToString }}</p>
+                    <p>
+                    <a href="#"
+                    onclick="askBeforeRequest('/rss/delete/{{ .chid }}', 'Really delete?'); return false;">Delete channel</a>
+                    </p>
+                    <!--
+                    Link     string
+                    Build    RfcTime
+                    -->
                     <input type="submit" value="submit"></input>
                     <br /><br />
                 </form>

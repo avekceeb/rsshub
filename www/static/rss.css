@@ -10,8 +10,9 @@
     content: "@";
 }
 
-span.channel-selected {
-    color: red;
+a.channel-selected {
+    color: white;
+    background-color: teal;
 }
 
 #rss>ul {
