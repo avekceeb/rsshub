@@ -73,3 +73,24 @@ ul.rss-meta>li>a.rss-unsave::before {
     color: maroon;
     content: "\2605";
 }
+
+a.delete-button,
+a.edit-button,
+a.run-button {
+    display: inline;
+    padding: 0 0 0 20px;
+    background-position: left;
+    background-repeat: no-repeat;
+    background-size: 18px 18px;
+    cursor: pointer;
+    margin: 0 0 0 8px;
+}
+a.delete-button {
+    background-image: url(/static/trash.svg);
+}
+a.run-button {
+    background-image: url(/static/run.svg);
+}
+a.edit-button {
+    background-image: url(/static/settings.svg);
+}

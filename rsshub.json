@@ -1,5 +1,10 @@
 {
-    "dbPath": "rsshub.db",
+    "dbSqlitePath": "",
+    "dbHost": "localhost",
+    "dbUser": "postgres",
+    "dbPassword": "postgres",
+    "dbName": "rsshub",
+    "dbPort": "5432",
     "webTimeoutSeconds": 30,
     "itemsPerPage": 30,
     "keepItemsDays": 7,

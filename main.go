@@ -234,6 +234,7 @@ func editChannel(c *gin.Context) {
 			pageTitle = "Edit channel"
 		}
 	}
+	fmt.Printf("<<<%s>>>", ch.Build.ToString())
 	c.HTML(http.StatusOK, "edit-channel.html", gin.H{
 		"pageTitle": pageTitle,
 		"ch":        ch,
@@ -314,7 +315,7 @@ func main() {
 	configPath := flag.String("config", "", "Initial config file")
 	flag.Parse()
 	appSettings = models.AppSettings{
-		DbPath:              "rsshub.db",
+		DbSqlitePath:        "",
 		ItemsPerPage:        25,
 		CheckUpdatesMinutes: 60,
 		DefaultChannels:     []models.UserChannel{}}
@@ -322,9 +323,9 @@ func main() {
 		LoadAppSettings(*configPath, &appSettings)
 	}
 	fmt.Printf("\n%v\n", appSettings)
-	database.ConnectDatabase(appSettings.DbPath)
-	database.DB.AutoMigrate(&models.RssItem{})    // nolint: errcheck
+	database.ConnectDatabase(&appSettings)
 	database.DB.AutoMigrate(&models.RssChannel{}) // nolint: errcheck
+	database.DB.AutoMigrate(&models.RssItem{})    // nolint: errcheck
 
 	reloadChannels()
 

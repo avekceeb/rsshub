@@ -6,7 +6,12 @@ type UserChannel struct {
 }
 
 type AppSettings struct {
-	DbPath              string        `json:"dbPath"            gorm:"-"`
+	DbSqlitePath        string        `json:"dbSqlitePath"       gorm:"-"`
+	DbHost              string        `json:"dbHost"             gorm:"-"`
+	DbUser              string        `json:"dbUser"             gorm:"-"`
+	DbPassword          string        `json:"dbPassword"         gorm:"-"`
+	DbName              string        `json:"dbName"             gorm:"-"`
+	DbPort              string        `json:"dbPort"             gorm:"-"`
 	ItemsPerPage        int           `json:"itemsPerPage"`
 	WebTimeoutSeconds   int           `json:"webTimeoutSeconds"`
 	KeepItemsDays       int           `json:"keepItemsDays"`

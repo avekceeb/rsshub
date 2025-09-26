@@ -48,15 +48,13 @@
                            value="{{ .ch.Descr }}"
                            placeholder="Channel's description"/>
                     <br /><br />
-                    <p>{{ .ch.Build.ToString }}</p>
+                    <p>By some misterious reason '.ch.Build.ToString' does not work... {{ .ch.Build }}</p>
                     <p>
                     <a href="#"
-                    onclick="askBeforeRequest('/rss/delete/{{ .chid }}', 'Really delete?'); return false;">Delete channel</a>
+                    class="delete-button"
+                    title="Delete Channel"
+                    onclick="askBeforeRequest('/rss/delete/{{ .chid }}', 'Really delete?'); return false;"></a>
                     </p>
-                    <!--
-                    Link     string
-                    Build    RfcTime
-                    -->
                     <input type="submit" value="submit"></input>
                     <br /><br />
                 </form>

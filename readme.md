@@ -8,6 +8,7 @@
 - e2e tests
 - Display/(redirect to new ch page) if there is no items/channels
 - Dispay errors on web
+- Export channels to json
 - display lang
 - *MUTE* channels (field _mute_)
 - Delete channel

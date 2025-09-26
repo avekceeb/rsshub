@@ -38,9 +38,9 @@
         <div id="rss">
             <h1>
                 {{ .title }}
-                {{ if .chid }}&nbsp;
-                <a href="/rss/edit?chid={{ .chid }}">edit</a>&nbsp;
-                <a href="/rss/down/{{ .chid }}">update</a>
+                {{ if .chid }}
+                <a class="run-button" href="/rss/down/{{ .chid }}"></a>
+                <a class="edit-button" href="/rss/edit?chid={{ .chid }}"></a>
                 {{ end }}
             </h1>
             <ul>
