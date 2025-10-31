@@ -384,5 +384,5 @@ func main() {
 
 	go backgroundJob()
 
-	router.Run(":8080") // nolint: errcheck
+	router.Run(":9090") // nolint: errcheck
 }

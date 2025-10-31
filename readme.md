@@ -1,7 +1,13 @@
 # RSS Hub
 
-- No client JS involved
-- Gintonic
+Browser RSS reader. No much client JS involved. Gintonic. Postgres or SQLite
+
+```sh
+make
+./rsshub -config ./rsshub.json
+frirefox http://localhost:9090
+```
+
 
 ## TODO:
 - postgresql
@@ -9,6 +15,7 @@
 - Display/(redirect to new ch page) if there is no items/channels
 - Dispay errors on web
 - Export channels to json
+- drop seconds in times
 - display lang
 - *MUTE* channels (field _mute_)
 - Delete channel
@@ -19,8 +26,6 @@
 - If there is no it: message
 - Mark item with channels sign (for displaying mixed channels f.e. selection by date)
 - Style for saved items
-- `Error unmarshalling: xml: encoding "ISO-8859-1" declared but Decoder.CharsetReader is nil`
-- Strip spaces (Item::Link)
 - 'Link'
     * https://github.com/golang/go/issues/11496
     * https://stackoverflow.com/questions/24870309/golang-xml-unmarshalling-issue-local-name-collisions-fail
